@@ -1,27 +1,27 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
-const Projects = () => {
+function Projects() {
   const [projects, setProjects] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/projects") // Use your backend API endpoint
-      .then((response) => response.json())
-      .then((data) => setProjects(data))
-      .catch((error) => console.error("Error fetching projects:", error));
+    axios.get("http://localhost:5000/api/projects")
+      .then(response => setProjects(response.data))
+      .catch(error => console.error("Error fetching projects:", error));
   }, []);
 
   return (
     <div>
-      <h1>Projects List</h1>
+      <h2>All Projects</h2>
       <ul>
-        {projects.length > 0 ? (
-          projects.map((project) => <li key={project.id}>{project.name}</li>)
-        ) : (
-          <p>Loading projects...</p>
-        )}
+        {projects.map(project => (
+          <li key={project._id}>
+            <strong>{project.name}</strong> - {project.description} ({project.status})
+          </li>
+        ))}
       </ul>
     </div>
   );
-};
+}
 
 export default Projects;
